@@ -2,137 +2,349 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>miluSam // Boang Zhao — Interactive 3D Atrium</title>
-  <meta name="description" content="Boang Zhao (miluSam) — Rain-drenched Brutalist 3D Courtyard & Interactive Voxel Monolith showcasing Eden, NexusOps, Google OSS Security & LycoReco." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boang Zhao (miluSam) — AI Full-Stack &amp; Inference Infra Engineer</title>
+  <meta name="description" content="Boang Zhao (赵柏昂 / miluSam) — AI Full-Stack &amp; LLM Inference Infrastructure Engineer. Creator of Eden, NexusOps, and Google Open-Source Security contributor." />
   <link rel="stylesheet" href="./styles.css" />
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-    }
-  }
-  </script>
 </head>
 <body>
-  <!-- Three.js WebGL2 Canvas -->
-  <canvas id="webgl"></canvas>
+  <div id="spotlight" aria-hidden="true"></div>
 
-  <!-- FUNTECH Red Street Typography Layer (visible in WIRE shader mode) -->
-  <div id="graffiti-layer" aria-hidden="true">
-    <div class="graffiti-text">
-      <span>LYCORECO // MILUSAM // DA.SEC</span>
-      <span>EDEN ENGINE // 35B MoE // GO</span>
-      <span>やりたいこと最優先 // TOKYO 2026</span>
-    </div>
-  </div>
-
-  <!-- FUNTECH-style CRT OS Boot Terminal -->
-  <div id="preloader">
-    <div class="boot-box">
-      <div class="boot-head">
-        <span>LYCORECO.OS 26.12 // BOOTLOADER</span>
-        <span id="boot-pct">00%</span>
-      </div>
-      <div class="boot-log" id="boot-log"></div>
-      <div class="boot-bar-wrap"><div class="boot-bar" id="boot-bar"></div></div>
-      <div class="boot-foot">
-        <span>SESSION 0x7F3A-DA · BOANG ZHAO</span>
-        <button class="boot-enter" id="boot-enter">ENTER ATRIUM →</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Dynamic 3D-to-2D Projected Angled Callout Leader Line -->
-  <svg id="callout-svg" aria-hidden="true">
-    <polyline id="callout-line" fill="none" stroke="rgba(226,232,240,0.65)" stroke-width="1" />
-    <circle id="callout-anchor" r="3" fill="#f43f5e" />
-    <circle id="callout-ring" r="7" fill="none" stroke="#f43f5e" stroke-opacity="0.5" stroke-width="1" />
-  </svg>
-
-  <!-- Floating Project Callout Block -->
-  <div class="callout-panel" id="callout-panel">
-    <div class="callout-badges">
-      <span id="c-kind">FLAGSHIP</span>
-      <span id="c-year">2026</span>
-    </div>
-    <h1 class="callout-title" id="c-title">EDEN</h1>
-    <p class="callout-sub" id="c-sub">本地优先、事件溯源驱动的桌面端互动叙事世界模拟器</p>
-    <button class="callout-action" id="c-inspect">→ INSPECT DOSSIER</button>
-  </div>
-
-  <!-- Left Scroll Progress Rail -->
-  <div class="scroll-rail" aria-hidden="true">
-    <div class="scroll-thumb" id="scroll-thumb"></div>
-  </div>
-
-  <!-- Brice Lab Tactical Perimeter HUD -->
-  <div class="hud">
-    <header class="hud-top">
-      <div class="hud-left-cols">
-        <div>
-          <div class="hud-col-label">[ NAV ]</div>
-          <ul class="nav-list">
-            <li><button class="nav-btn active" id="nav-work">WORK,</button></li>
-            <li><button class="nav-btn" id="nav-about">ABOUT</button></li>
-            <li><a class="nav-btn" href="https://github.com/miluSam" target="_blank" rel="noopener">GITHUB ↗</a></li>
-          </ul>
+  <div class="layout">
+    <!-- Left Sticky Editorial Sidebar (Stacks cleanly at top on Mobile) -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="top-controls">
+          <span class="status-chip"><span class="status-dot"></span><span data-i18n="status">Open to Collaboration</span></span>
+          <button class="lang-toggle" id="langToggle" aria-label="Switch language">EN / 中文</button>
         </div>
-        <div>
-          <div class="hud-col-label">[ INDEX ]</div>
-          <ul class="index-list" id="index-list">
-            <li><button class="idx-btn active" data-idx="0"><span class="idx-dot"></span>EDEN</button></li>
-            <li><button class="idx-btn" data-idx="1"><span class="idx-dot"></span>NEXUSOPS</button></li>
-            <li><button class="idx-btn" data-idx="2"><span class="idx-dot"></span>GOOGLE OSS</button></li>
-            <li><button class="idx-btn" data-idx="3"><span class="idx-dot"></span>LYCORECO</button></li>
-          </ul>
-        </div>
+
+        <h1 class="name">Boang Zhao <span class="name-cn">赵柏昂</span></h1>
+        <p class="role" data-i18n="role">AI Full-Stack &amp; Inference Infra Engineer</p>
+        <p class="bio" data-i18n="bio">
+          专注大模型单卡极限推理、高可用 GPU/WAF 基础设施与本地优先 AI 系统工程。Google 开源安全生态活跃贡献者，《伊甸》互动世界引擎作者。
+        </p>
+
+        <nav class="toc" aria-label="Page sections">
+          <a href="#overview" class="toc-link active"><span class="toc-bar"></span><span data-i18n="nav_overview">01 / 概览与核心指标</span></a>
+          <a href="#experience" class="toc-link"><span class="toc-bar"></span><span data-i18n="nav_exp">02 / 工作与教育经历</span></a>
+          <a href="#projects" class="toc-link"><span class="toc-bar"></span><span data-i18n="nav_proj">03 / 代表作品与工程实践</span></a>
+          <a href="#oss" class="toc-link"><span class="toc-bar"></span><span data-i18n="nav_oss">04 / Google 开源贡献</span></a>
+          <a href="#skills" class="toc-link"><span class="toc-bar"></span><span data-i18n="nav_skills">05 / 技术栈矩阵</span></a>
+        </nav>
       </div>
 
-      <div class="hud-right">
-        <span class="hud-subtitle">INTERACTIVE 3D ATRIUM</span>
-        <div class="shader-group" role="group" aria-label="Shader Pass">
-          <button class="shader-btn active" data-mode="pbr">PBR</button>
-          <button class="shader-btn" data-mode="wire">WIRE</button>
-          <button class="shader-btn" data-mode="holo">HOLO</button>
+      <div class="sidebar-foot">
+        <div class="social-row">
+          <a class="social-link" href="https://github.com/miluSam" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+            <span>github.com/miluSam</span>
+          </a>
+          <a class="social-link" href="mailto:zbazba666@gmail.com">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span>zbazba666@gmail.com</span>
+          </a>
         </div>
-        <button class="cta-outline" id="open-about">BOANG ZHAO →</button>
+        <p class="footnote">miluSam · 「やりたいこと最優先」</p>
       </div>
-    </header>
+    </aside>
 
-    <footer class="hud-bottom">
-      <div class="hud-hint">
-        <div class="arrow-controls">
-          <button class="mini-arrow" id="prev-btn" aria-label="Previous project">←</button>
-          <button class="mini-arrow" id="next-btn" aria-label="Next project">→</button>
+    <!-- Right Main Editorial Content -->
+    <main class="content">
+      <!-- 01. OVERVIEW & METRICS -->
+      <section id="overview" class="section">
+        <div class="section-head">
+          <span class="section-num">01</span>
+          <h2 data-i18n="sec_overview">核心工程指标</h2>
         </div>
-        <span class="hud-hint-text">SCROLL OR ARROWS TO MORPH · DRAG TO ORBIT · [M] SHADER</span>
-      </div>
-      <div class="hud-telemetry">
-        <span id="coord-readout">X 0.500 · Y 0.500</span>
-        <span id="clock-readout">00:00:00 <b>SHANGHAI</b></span>
-      </div>
-    </footer>
+
+        <p class="lead" data-i18n="lead">
+          兼具 <b>AI 基础设施（单卡 256K 大模型调优、多节点 GPU/WAF 高可用）</b> 与 <b>全栈产品交付（Go 微服务中台、Rust/Tauri 桌面引擎、Next.js 与 3D 数字孪生）</b> 的双栖工程师。坚持生产变更可灰度、可回滚与数据可验证。
+        </p>
+
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-val">256K<span class="unit">ctx</span></div>
+            <div class="metric-label" data-i18n="m1">单卡 RTX 4090 跑通 35B MoE（23.9/24 GB · GPQA 82.5%）</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">8<span class="unit">PRs</span></div>
+            <div class="metric-label" data-i18n="m2">Google 5 个官方安全/Agent 仓库活跃贡献 · v2.8.1 已发版</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">840<span class="unit">+</span></div>
+            <div class="metric-label" data-i18n="m3">从 0 到 1 主导 Go 企业运营中台交付提交数</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">44<span class="unit">+</span></div>
+            <div class="metric-label" data-i18n="m4">5 台 GPU 节点与生产站点 Nginx + OWASP WAF 高可用守护</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02. EXPERIENCE & EDUCATION -->
+      <section id="experience" class="section">
+        <div class="section-head">
+          <span class="section-num">02</span>
+          <h2 data-i18n="sec_exp">工作与教育经历</h2>
+        </div>
+
+        <div class="timeline">
+          <article class="tl-item">
+            <div class="tl-date">2026.07 — Present</div>
+            <div class="tl-body">
+              <h3 class="tl-title" data-i18n="exp1_title">AI 全栈 &amp; 基础设施工程师 <span class="tl-org">· 上海金珵科技有限公司</span></h3>
+              <ul class="tl-list" data-i18n-list="exp1_list">
+                <li>独立负责 5 台 GPU 服务器与 44+ 生产站点高可用：Nginx + ModSecurity WAF、Keepalived、etcd 分布式锁、Docker CDI 显存隔离与 Prometheus 分钟级告警。</li>
+                <li>单卡 RTX 4090（24GB 显存/无 Swap 约束）部署调优 35B MoE 256K 上下文私有模型，根治夜间页缓存驱逐导致的 175 → 7 t/s 掉速。</li>
+                <li>从 0 到 1 主导 Go 四层架构企业 CRM/运营中台（840+ commits），重构 Next.js 16 双语科研门户，并落地发酵/精馏工业 AI 调度与 React Three Fiber 3D 数字孪生大屏。</li>
+              </ul>
+              <div class="tags">
+                <span>Go</span><span>llama.cpp</span><span>CUDA 12.8</span><span>Nginx WAF</span><span>etcd</span><span>Next.js 16</span><span>React Three Fiber</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="tl-item">
+            <div class="tl-date">2025.07 — 2025.08</div>
+            <div class="tl-body">
+              <h3 class="tl-title" data-i18n="exp2_title">AI 全栈开发实习生 <span class="tl-org">· 上海莫比无限数字科技有限公司</span></h3>
+              <ul class="tl-list" data-i18n-list="exp2_list">
+                <li>负责 AI 文字冒险《修仙模拟器》全栈研发：大纲阻塞 + 正文流式双阶段生成（首字 &lt;1s），Zod 校验与自动修复将 JSON 解析失败率压至 5% 以下，项目获 AdventureX 与亚马逊 1000 AI Idea 认可。</li>
+                <li>主导日本租车出海平台向 Next.js 重构，落地 i18n、Google OAuth、Stripe 多币种支付与 Redis + 事务扣库存，页面加载提速 30%+、转化率提升 15%。</li>
+              </ul>
+              <div class="tags">
+                <span>Next.js</span><span>AI SDK</span><span>Zod</span><span>PostgreSQL</span><span>Redis</span><span>Stripe</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="tl-item">
+            <div class="tl-date">2025.06 — 2025.07</div>
+            <div class="tl-body">
+              <h3 class="tl-title" data-i18n="exp3_title">Java 全栈开发实习生 <span class="tl-org">· 厦门海晟融创信息技术有限公司</span></h3>
+              <ul class="tl-list" data-i18n-list="exp3_list">
+                <li>参与烟草供应链数字化项目后端接口研发与联调，优化统计查询执行计划后报表生成耗时缩短 20%。</li>
+              </ul>
+              <div class="tags"><span>Java</span><span>Spring Boot</span><span>SQL Optimization</span></div>
+            </div>
+          </article>
+
+          <article class="tl-item">
+            <div class="tl-date">2022.09 — 2026.06</div>
+            <div class="tl-body">
+              <h3 class="tl-title" data-i18n="edu_title">软件工程 本科 <span class="tl-org">· 湖北工业大学工程技术学院</span></h3>
+              <p class="tl-desc" data-i18n="edu_desc">抖音 AI 工程实战分享累计播放近 14 万；持续开源个人 AI 全栈、事件溯源引擎与安全工具链项目。</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 03. SELECTED WORKS -->
+      <section id="projects" class="section">
+        <div class="section-head row-between">
+          <div class="head-left">
+            <span class="section-num">03</span>
+            <h2 data-i18n="sec_proj">代表作品与工程实践</h2>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filter projects">
+            <button class="filter-btn active" data-filter="all" data-i18n="f_all">全部</button>
+            <button class="filter-btn" data-filter="ai" data-i18n="f_ai">AI / 引擎</button>
+            <button class="filter-btn" data-filter="fullstack" data-i18n="f_fs">全栈 / 中台</button>
+            <button class="filter-btn" data-filter="infra" data-i18n="f_infra">推理 / 运维</button>
+          </div>
+        </div>
+
+        <div class="projects-list" id="projectsList">
+          <a class="proj-card" data-cat="ai" href="https://github.com/miluSam/generic-simulator" target="_blank" rel="noopener">
+            <div class="proj-top">
+              <div>
+                <span class="proj-kicker">OPEN SOURCE · 280+ COMMITS</span>
+                <h3 class="proj-title">伊甸 · Eden World Simulator <span class="arrow">↗</span></h3>
+              </div>
+              <span class="proj-lang">Rust · Tauri 2</span>
+            </div>
+            <p class="proj-desc" data-i18n="p_eden">
+              本地优先、事件溯源驱动的桌面端互动叙事世界模拟器。Rust 内核掌握状态快照、时间线分支隔离、OS getrandom 真随机掷骰与 ClampPolicy C1–C10 硬约束，接入 256K 本地大模型与 .yidian / EPUB 世界拆解。
+            </p>
+            <div class="tags"><span>Rust</span><span>Tauri 2</span><span>React</span><span>TypeScript</span><span>SQLite</span><span>Event Sourcing</span></div>
+          </a>
+
+          <a class="proj-card" data-cat="fullstack" href="https://github.com/miluSam/enterprise-ops-platform" target="_blank" rel="noopener">
+            <div class="proj-top">
+              <div>
+                <span class="proj-kicker">OPEN SOURCE · ENTERPRISE</span>
+                <h3 class="proj-title">NexusOps 企业多系统运营中台 <span class="arrow">↗</span></h3>
+              </div>
+              <span class="proj-lang">Go · Vue 3</span>
+            </div>
+            <p class="proj-desc" data-i18n="p_nexus">
+              覆盖 CRM、PMS、ERP、排班工单与 Keycloak OIDC 统一账号中心的企业协同平台。Go 四层架构与内存仓储单测隔离、异步持久化 Excel 严格校验导入中心、90 天销售预测回测及 OCR/PDF/CUPS 微服务。
+            </p>
+            <div class="tags"><span>Go</span><span>PostgreSQL</span><span>Vue 3</span><span>Keycloak SSO</span><span>Docker</span></div>
+          </a>
+
+          <div class="proj-card static-card" data-cat="infra">
+            <div class="proj-top">
+              <div>
+                <span class="proj-kicker">AI INFRA · PRODUCTION</span>
+                <h3 class="proj-title" data-i18n="p_llm_title">单卡 RTX 4090 部署 35B MoE（256K 上下文）与集群高可用</h3>
+              </div>
+              <span class="proj-lang">CUDA 12.8</span>
+            </div>
+            <p class="proj-desc" data-i18n="p_llm">
+              在 24GB 显存/机械盘/无 Swap 容器约束下通过 4/8-bit 混合量化、锁页缓存与投机解码压缩，将 256K 推理稳在 23.9GB 内（175 t/s 零掉速、GPQA 82.5%）；治理 72GB SQLite 全表扫描使 NVMe 温度由 101°C 降至 77°C。
+            </p>
+            <div class="tags"><span>llama.cpp</span><span>GGUF</span><span>cgroup v2</span><span>ModSecurity WAF</span><span>Prometheus</span><span>Docker CDI</span></div>
+          </div>
+
+          <a class="proj-card" data-cat="fullstack" href="https://github.com/miluSam/bilingual-corporate-cms" target="_blank" rel="noopener">
+            <div class="proj-top">
+              <div>
+                <span class="proj-kicker">OPEN SOURCE · WEB</span>
+                <h3 class="proj-title">Bilingual Corporate CMS 双语门户与后台 <span class="arrow">↗</span></h3>
+              </div>
+              <span class="proj-lang">Next.js · SQLite</span>
+            </div>
+            <p class="proj-desc" data-i18n="p_cms">
+              中英双语企业官网、交互式 Canvas 粒子首页与零外部数据库依赖的轻量 /admin CMS 后台，支持 SEO sitemap、llms.txt、媒体字幕管理及外链 XSS 安全校验，提供 Docker 一键容器化交付。
+            </p>
+            <div class="tags"><span>Next.js</span><span>TypeScript</span><span>SQLite</span><span>Canvas</span><span>i18n</span></div>
+          </a>
+        </div>
+
+        <!-- Secondary Public Repositories Compact Grid -->
+        <h3 class="sub-heading" data-i18n="more_repos">更多公开仓库</h3>
+        <div class="mini-grid">
+          <a class="mini-card" href="https://github.com/miluSam/point-sys" target="_blank" rel="noopener">
+            <div class="mini-head"><b>point-sys</b><span>Next.js · Prisma ↗</span></div>
+            <p>积分、会员、商品与订单全栈管理系统</p>
+          </a>
+          <a class="mini-card" href="https://github.com/miluSam/medical-image-ai" target="_blank" rel="noopener">
+            <div class="mini-head"><b>medical-image-ai</b><span>Python · Java ↗</span></div>
+            <p>医疗影像处理与 AI 辅助分析作品集项目</p>
+          </a>
+          <a class="mini-card" href="https://github.com/miluSam/ImageObfuscationTool" target="_blank" rel="noopener">
+            <div class="mini-head"><b>ImageObfuscationTool</b><span>Python · Flask ↗</span></div>
+            <p>图片像素混淆与无损还原 Web 工具</p>
+          </a>
+          <a class="mini-card" href="https://github.com/miluSam/epub-toolkit" target="_blank" rel="noopener">
+            <div class="mini-head"><b>epub-toolkit</b><span>Python ↗</span></div>
+            <p>轻量 EPUB 电子书结构解析与文本处理工具包</p>
+          </a>
+          <a class="mini-card" href="https://github.com/miluSam/desktop-organizer" target="_blank" rel="noopener">
+            <div class="mini-head"><b>desktop-organizer</b><span>C# · WPF ↗</span></div>
+            <p>Windows 桌面文件分类与效率整理工具</p>
+          </a>
+          <a class="mini-card" href="https://github.com/miluSam/mental-health-platform" target="_blank" rel="noopener">
+            <div class="mini-head"><b>mental-health-platform</b><span>Spring Boot · Vue ↗</span></div>
+            <p>前后端分离心理健康测评与管理平台</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- 04. GOOGLE OPEN SOURCE CONTRIBUTIONS -->
+      <section id="oss" class="section">
+        <div class="section-head">
+          <span class="section-num">04</span>
+          <h2 data-i18n="sec_oss">Google 开源安全与 Agent 生态贡献</h2>
+        </div>
+
+        <p class="lead-sm" data-i18n="oss_desc">
+          已签署并通过 Google CLA 认证，围绕 OSV 供应链安全、构建溯源与 ADK-Go Agent 框架持续提交上游修复。
+        </p>
+
+        <div class="oss-list">
+          <a class="oss-row" href="https://github.com/google/osv-scanner/issues/3396" target="_blank" rel="noopener">
+            <div class="oss-meta">
+              <span class="oss-repo">google/osv-scanner</span>
+              <span class="oss-num">#3396</span>
+              <span class="oss-badge shipped">SHIPPED v2.8.1</span>
+            </div>
+            <div class="oss-desc">修复多 <code>--exclude</code> 规则拼接时的正则语法泄漏（官方确认并随 v2.8.1 发布）</div>
+          </a>
+
+          <a class="oss-row" href="https://github.com/google/adk-go/pull/3121" target="_blank" rel="noopener">
+            <div class="oss-meta">
+              <span class="oss-repo">google/adk-go</span>
+              <span class="oss-num">#3121</span>
+              <span class="oss-badge open">OPEN PR · CLA ✓</span>
+            </div>
+            <div class="oss-desc">聚合流式推理分片为单条 <code>gen_ai.output.messages</code>，兼容 OpenAI/Anthropic 终态去重</div>
+          </a>
+
+          <a class="oss-row" href="https://github.com/google/adk-go/pull/3237" target="_blank" rel="noopener">
+            <div class="oss-meta">
+              <span class="oss-repo">google/adk-go</span>
+              <span class="oss-num">#3237</span>
+              <span class="oss-badge open">OPEN PR · CLA ✓</span>
+            </div>
+            <div class="oss-desc">归一化 Windows <code>core.autocrlf</code> 下 <code>bigquerytoolset</code> 内嵌描述的 CRLF 行尾</div>
+          </a>
+
+          <a class="oss-row" href="https://github.com/google/osv-scalibr/pull/2806" target="_blank" rel="noopener">
+            <div class="oss-meta">
+              <span class="oss-repo">google/osv-scalibr</span>
+              <span class="oss-num">#2806 · #2807</span>
+              <span class="oss-badge ci">14/14 CI PASS</span>
+            </div>
+            <div class="oss-desc">修复 <code>osrelease</code> 单引号切片越界 panic 与 SPDX 嵌套/并列括号布尔许可证表达式解析</div>
+          </a>
+
+          <a class="oss-row" href="https://github.com/google/oss-rebuild/pull/2137" target="_blank" rel="noopener">
+            <div class="oss-meta">
+              <span class="oss-repo">google/oss-rebuild</span>
+              <span class="oss-num">#2137 · #2138</span>
+              <span class="oss-badge open">OPEN PR · CLA ✓</span>
+            </div>
+            <div class="oss-desc">修复 <code>debian/control</code> 扫描错误丢弃/截断 PGP 头校验，防止 JAR <code>MANIFEST.MF</code> 折行截断多字节 UTF-8</div>
+          </a>
+
+          <a class="oss-row" href="https://github.com/gemini-cli-extensions/security/pull/185" target="_blank" rel="noopener">
+            <div class="oss-meta">
+              <span class="oss-repo">gemini-cli-extensions/security</span>
+              <span class="oss-num">#185 · #186</span>
+              <span class="oss-badge open">OPEN PR · CI PASS</span>
+            </div>
+            <div class="oss-desc">修复 Windows 跨平台构建与路径测试，并贡献 Prototype Pollution 专项安全审计 Skill</div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 05. TECHNICAL STACK -->
+      <section id="skills" class="section">
+        <div class="section-head">
+          <span class="section-num">05</span>
+          <h2 data-i18n="sec_skills">技术栈矩阵</h2>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-group">
+            <h3 data-i18n="sk_ai">大模型推理与 AI 工程</h3>
+            <p>llama.cpp (CUDA) · GGUF / KV Cache 量化 · FlashAttention · 投机解码 · MCP Server · AI SDK · Zod 状态机约束 · PyTorch (TFT / LSTM)</p>
+          </div>
+          <div class="skill-group">
+            <h3 data-i18n="sk_be">后端与桌面系统</h3>
+            <p>Go (分层架构 / OIDC / 异步任务) · Rust &amp; Tauri 2 · Python (FastAPI) · Node.js / Prisma · PostgreSQL · SQLite · Redis</p>
+          </div>
+          <div class="skill-group">
+            <h3 data-i18n="sk_fe">前端与 3D 可视化</h3>
+            <p>Next.js 15/16 (SSR / ISR / i18n) · React 19 · Vue 3 · TypeScript · Tailwind CSS · React Three Fiber / Three.js · ECharts</p>
+          </div>
+          <div class="skill-group">
+            <h3 data-i18n="sk_infra">GPU 集群与安全运维</h3>
+            <p>Docker + NVIDIA CDI · cgroup v2 · Nginx + ModSecurity (OWASP CRS) · Keepalived · etcd · WireGuard · Prometheus / Grafana</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <span>© 2026 Boang Zhao (miluSam)</span>
+        <a href="https://github.com/miluSam" target="_blank" rel="noopener">Back to GitHub Profile ↗</a>
+      </footer>
+    </main>
   </div>
 
-  <!-- Slide-over Project / Profile Dossier Drawer -->
-  <div id="drawer-backdrop"></div>
-  <aside id="dossier-drawer" aria-hidden="true">
-    <div class="drawer-top">
-      <span id="d-kicker">DOSSIER // 01</span>
-      <button class="drawer-close" id="drawer-close">ESC / CLOSE</button>
-    </div>
-    <h2 class="drawer-title" id="d-title"></h2>
-    <p class="drawer-tagline" id="d-tagline"></p>
-    <div class="drawer-section-title">[ ARCHITECTURE &amp; HIGHLIGHTS ]</div>
-    <ul class="drawer-points" id="d-points"></ul>
-    <div class="drawer-section-title">[ STACK &amp; TELEMETRY ]</div>
-    <div class="drawer-pills" id="d-pills"></div>
-    <div class="drawer-section-title">[ LIVE LINKS ]</div>
-    <div class="drawer-links" id="d-links"></div>
-  </aside>
-
-  <script type="module" src="./main.js"></script>
+  <script src="./main.js"></script>
 </body>
 </html>
